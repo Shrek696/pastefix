@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <meta name="referrer" content="no-referrer">
+    <title>PasteFix — From ChatGPT to Word</title>
+    <meta name="description" content="Paste text from ChatGPT and other AI assistants, then copy clean formatting to Word or download your document. Free, with no sign-up.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="PasteFix — From ChatGPT to Word">
+    <meta property="og:description" content="100% free • No sign-up. Your text stays in your browser.">
+    <link rel="canonical" href="https://shrek696.github.io/pastefix/">
+    <meta property="og:url" content="https://shrek696.github.io/pastefix/">
+    <meta property="og:image" content="https://shrek696.github.io/pastefix/assets/social.png">
+    <meta property="og:image:alt" content="PasteFix">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/app.css">
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrap masthead-inner">
+        <div class="brand" dir="ltr">
+          <span id="logo"><img src="assets/duck.png" width="308" height="252" alt=""></span>
+          <span>Paste<span class="brand-end">Fix</span></span>
+        </div>
+        <div class="utility-bar">
+          <button type="button" id="language" aria-haspopup="dialog" aria-expanded="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5"/>
+              <ellipse cx="12" cy="12" rx="4.25" ry="9.5"/>
+              <path d="M2.5 12h19"/>
+            </svg>
+            <span data-i18n="languageName">English</span>
+            <svg class="icon chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.75 6 4.25 4.25L12.25 6"/></svg>
+          </button>
+          <span class="utility-divider" aria-hidden="true"></span>
+          <button type="button" id="theme" class="icon-button" aria-label="Switch to light mode" title="Switch to light mode">
+            <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5"/>
+              <path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.75 1.75m11.3 11.3 1.75 1.75m0-14.8-1.75 1.75m-11.3 11.3L4.6 19.4"/>
+            </svg>
+            <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.9 14.3A9.3 9.3 0 0 1 9.7 3.1a9.3 9.3 0 1 0 11.2 11.2Z"/>
+            </svg>
+          </button>
+          <button type="button" id="help" class="icon-button" aria-label="Help" title="Help" aria-haspopup="dialog" aria-expanded="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5"/>
+              <path d="M9.3 9a2.8 2.8 0 0 1 5.48.8c0 2.13-2.78 2.14-2.78 4.02"/>
+              <circle cx="12" cy="17" r="1" stroke="none" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="intro">
+        <p class="free-line">
+          <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="10" r="9.6" fill="var(--yellow)"/>
+            <path d="m5.9 10.1 2.8 2.8 5.5-5.8" fill="none" stroke="#0a0a0c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-i18n="free">100% free • No sign-up</span>
+        </p>
+        <h1 data-i18n="title">From ChatGPT to <span class="word">Word</span></h1>
+      </div>
+
+      <div class="workspace">
+        <section class="pane input-pane" aria-labelledby="input-title">
+          <header class="pane-head">
+            <h2 id="input-title">
+              <svg class="icon text-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 5.5h18M3 12h13M3 18.5h16"/>
+              </svg>
+              <label for="input" data-i18n="yourText">Your text</label>
+            </h2>
+            <div class="pane-tools">
+              <button type="button" class="raised" id="paste">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="8" y="2.5" width="8" height="4.5" rx="1.5"/>
+                  <path d="M8 4.5H6A2 2 0 0 0 4 6.5v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-13a2 2 0 0 0-2-2h-2"/>
+                </svg>
+                <span data-i18n="paste">Paste</span>
+              </button>
+              <button type="button" id="clear" class="icon-button" aria-label="Clear text" title="Clear text" disabled>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 6h18M9 6V3.9c0-.8.6-1.4 1.4-1.4h3.2c.8 0 1.4.6 1.4 1.4V6M5.2 6l1 13.5a2 2 0 0 0 2 2h7.6a2 2 0 0 0 2-2l1-13.5M10 10v7m4-7v7"/>
+                </svg>
+              </button>
+            </div>
+          </header>
+          <div class="editor">
+            <textarea id="input" dir="auto" placeholder="Paste your text here…" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+            <button type="button" id="example">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m3 18.1 11-11 2.9 2.9-11 11A2.05 2.05 0 1 1 3 18.1Zm8.2-8.2 2.9 2.9M18.5 2v4M16.5 4h4M6.5 4.5v4m-2-2h4M19 14v4m-2-2h4"/>
+              </svg>
+              <span data-i18n="example">Try example</span>
+            </button>
+          </div>
+          <footer class="pane-foot input-foot">
+            <button type="button" id="undo" disabled>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 5v6h6M4 11a8.6 8.6 0 0 1 16.8 1.8A8 8 0 0 1 7 18.2"/>
+              </svg>
+              <span data-i18n="undo">Undo</span>
+            </button>
+            <div class="counts">
+              <span id="words">0 words</span>
+              <span id="characters">0 characters</span>
+            </div>
+          </footer>
+        </section>
+
+        <section class="pane result-pane" aria-labelledby="result-title">
+          <header class="pane-head">
+            <h2 id="result-title">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M13.5 2.5H6A2 2 0 0 0 4 4.5v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6.5-6.5ZM13.5 2.5V8a1 1 0 0 0 1 1H20M8 13h8m-8 4h6"/>
+              </svg>
+              <span data-i18n="result">Result</span>
+            </h2>
+            <div class="pane-tools">
+              <div class="mode-field">
+                <select id="mode" class="raised" aria-label="Formatting mode">
+                  <option value="word" data-i18n="word" selected>Word</option>
+                  <option value="plain" data-i18n="plain">Plain text</option>
+                  <option value="clean" data-i18n="clean">Clean text</option>
+                </select>
+                <svg class="icon chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.75 6 4.25 4.25L12.25 6"/></svg>
+              </div>
+              <button type="button" id="settings" class="icon-button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m10 2.5-.65 2.3-1.88.8-2.1-1.15-1.94 1.94 1.15 2.1-.8 1.88-2.28.65v2.66l2.28.65.8 1.88-1.15 2.1 1.94 1.94 2.1-1.15 1.88.8.65 2.3h4l.65-2.3 1.88-.8 2.1 1.15 1.94-1.94-1.15-2.1.8-1.88 2.28-.65v-2.66l-2.28-.65-.8-1.88 1.15-2.1-1.94-1.94-2.1 1.15-1.88-.8L14 2.5Z"/>
+                  <circle cx="12" cy="12.25" r="3.3"/>
+                </svg>
+              </button>
+            </div>
+          </header>
+          <div class="output">
+            <div id="demo" aria-hidden="true">
+              <code dir="ltr">## <span data-i18n="demoTitle" dir="auto">Title</span></code>
+              <svg class="icon" viewBox="0 0 32 20"><path d="M2 10h27m-6-6 6 6-6 6"/></svg>
+              <strong class="demo-heading" data-i18n="demoTitle">Title</strong>
+              <code dir="ltr">**<span data-i18n="demoBold" dir="auto">Bold</span>**</code>
+              <svg class="icon" viewBox="0 0 32 20"><path d="M2 10h27m-6-6 6 6-6 6"/></svg>
+              <strong data-i18n="demoBold">Bold</strong>
+            </div>
+            <div id="preview" dir="ltr" role="group" aria-labelledby="result-title" tabindex="0" hidden></div>
+          </div>
+          <footer class="pane-foot result-foot">
+            <button type="button" id="download" aria-haspopup="dialog" aria-expanded="false" disabled>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+              </svg>
+              <span data-i18n="download">Download</span>
+              <svg class="icon chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.75 6 4.25 4.25L12.25 6"/></svg>
+            </button>
+            <button type="button" id="copy" disabled>
+              <svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="8" y="8" width="13" height="13" rx="2.5"/>
+                <path d="M15.5 5V4.5a2 2 0 0 0-2-2h-9a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2H5"/>
+              </svg>
+              <svg class="icon icon-done" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5.2 5.2L20 6.5"/></svg>
+              <span data-i18n="copyWord">Copy to Word</span>
+            </button>
+          </footer>
+        </section>
+      </div>
+      <p class="privacy">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="5" y="10" width="14" height="11" rx="2.5"/>
+          <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4.5v2"/>
+        </svg>
+        <span data-i18n="privacy">Your text stays in your browser.</span>
+      </p>
+    </main>
+  </body>
+</html>

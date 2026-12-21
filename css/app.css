@@ -1,0 +1,163 @@
+/* dm-sans-latin-ext-wght-normal */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url(../assets/dm-sans-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* dm-sans-latin-wght-normal */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url(../assets/dm-sans-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}/* Files for the two local DM Sans subsets are linked by the build. */
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+#error:not(:empty) {
+  position: fixed;
+  inset-block-end: 18px;
+  inset-inline: 0;
+  margin: auto;
+  inline-size: fit-content;
+  max-inline-size: min(460px,94vw);
+  border: 1px solid var(--control-line);
+  border-radius: 12px;
+  padding: 14px 20px;
+  background: var(--raised);
+  box-shadow: 0 6px 24px #0003;
+  pointer-events: none;
+  z-index: 3;
+}
+
+dialog {
+  position: fixed;
+  padding: 20px;
+  border: 1px solid var(--control-line);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 16px;
+  inline-size: min(396px,100% - 24px);
+  max-inline-size: none;
+  max-block-size: calc(100dvh - 30px);
+  overscroll-behavior: contain;
+  box-shadow: 0 16px 60px #0004;
+  scrollbar-color: var(--control-line) transparent;
+  animation: reveal 130ms ease-out;
+}
+dialog::backdrop { background: rgb(0 0 0 / 35%); }
+@keyframes reveal { from {opacity:0; transform:translateY(-3px)} }
+.dialog-head, .language-row, .setting, .shortcut {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.dialog-head { margin:-6px -6px 10px 0; }
+.dialog-head h2 { font-size:1.15rem; margin:0; }
+.dialog-head .icon-button { font-size:1.55rem; font-weight:400; }
+.search, .setting select, kbd, .reset {
+  background:var(--raised);
+  border:1px solid var(--control-line);
+  color:var(--text);
+  padding:8px 12px;
+  border-radius:9px;
+}
+.search { display:block; font:inherit; inline-size:100%; margin-block-end:12px; }
+.search::placeholder { color:var(--muted); }
+.language-panel { inline-size:min(340px,100% - 24px); }
+.languages { max-block-size:min(376px,56dvh); overflow:auto; padding:6px; margin:-6px; }
+.language-row { inline-size:100%; min-height:42px; padding:9px 10px; font-size:1rem; font-weight:500; }
+.language-row[aria-pressed=true] { background:var(--raised); font-weight:700; }
+.check { color:var(--yellow); }
+[data-theme=light] .check { color:var(--focus); }
+.setting { min-block-size:42px; font-size:.9375rem; }
+.setting:has(select) { margin-block-end:8px; }
+.setting select { max-inline-size:60%; }
+.setting input { inline-size:19px; block-size:19px; accent-color:var(--yellow); cursor:pointer; }
+[data-theme=light] .setting input { accent-color:var(--navy); }
+.reset { inline-size:100%; margin-block-start:12px; }
+.shortcut { margin-block-start:10px; }
+kbd { font:500 .9rem var(--mono); padding:3px 8px; }
+.dialog-privacy { font-size:.9rem; color:var(--muted); margin:20px 0 0; }
+.download-panel { inline-size:min(320px,100% - 24px); padding:16px; }
+.download-type { inline-size:100%; justify-content:flex-start; text-align:start; gap:12px; padding:10px 6px; }
+.download-type small { display:block; font-size:.875rem; font-weight:400; margin-block-start:5px; color:var(--muted); }
+.download-type b {
+  font-size:.8rem;
+  font-weight:650;
+  letter-spacing:.02em;
+  background:var(--raised);
+  border:1px solid var(--line);
+  padding:4px;
+  width:58px;
+  text-align:center;
+  border-radius:6px;
+  flex:none;
+}
+
+/* The two clips match the original lenses in the supplied crop. */
+#logo.glint::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  clip-path:polygon(43% 25%,66% 20%,66% 30%,62% 36%,55% 38%,49% 35%,43% 25%,67% 20%,87% 16%,85% 25%,79% 32%,73% 33%,68% 28%,67% 20%);
+  background:linear-gradient(123deg,transparent 46%,var(--cyan) 48%,white 50%,var(--cyan) 52%,transparent 54%) 110% 50% / 230% 100% no-repeat;
+  animation:reflection 300ms ease-out both;
+}
+@keyframes reflection {
+  0% {background-position:82% 50%;opacity:0}
+  25%,70% {opacity:1}
+  100% {background-position:0 50%;opacity:0}
+}
+@media (prefers-reduced-motion:reduce) { #logo.glint::after {display:none} }
+
+/* Export colors stay in the document. Preview-only overrides never get copied. */
+#preview pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+#preview table { border-collapse:collapse; max-width:100%; }
+#preview :is(th,td) { min-width:5em; }
+#preview :is(h1,h2,h3,h4,h5,h6):first-child { margin-block-start:0 !important; }
+@media screen {
+  [data-theme=dark] #preview :is(div,span,p,h1,h2,h3,h4,h5,h6,ul,ol,li,blockquote,table,tr,td,th,code,pre,del,s,strong,em) {
+    background-color:transparent !important;
+    color:var(--text) !important;
+    border-color:var(--control-line) !important;
+  }
+  [data-theme=dark] #preview :is(th,code,pre) { background-color:var(--raised) !important; }
+  [data-theme=dark] #preview a, [data-theme=dark] #preview a * {color:#81caff !important;}
+  [data-theme=dark] #preview blockquote {color:var(--muted) !important;}
+}
+@media print {
+  @page { margin:19mm; }
+  :root { color-scheme:light; }
+  .masthead, .intro, .privacy, .input-pane, .pane-head, .pane-foot, #demo,
+  dialog, #error, .sr-only {display:none !important;}
+  html, body, main.wrap, .workspace, .result-pane, .output, #preview {
+    display:block;
+    position:static;
+    width:auto;
+    height:auto;
+    min-height:0;
+    max-height:none;
+    padding:0;
+    margin:0;
+    overflow:visible;
+    border:0;
+    background:white;
+    color:black;
+  }
+  #preview :is(h1,h2,h3,h4,h5,h6) {break-after:avoid;}
+  #preview tr { break-inside:avoid; }
+  #preview :is(th,td) { min-width:0; }
+}
